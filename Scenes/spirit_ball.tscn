@@ -1,0 +1,74 @@
+[gd_scene load_steps=13 format=3 uid="uid://7u6kcq8w8g4h"]
+
+[ext_resource type="Script" uid="uid://18o87p6ca4k6" path="res://Scripts/spirit_ball.gd" id="1_fpjkb"]
+[ext_resource type="Texture2D" uid="uid://cw1ahxsw44404" path="res://images/SpiritBall/MagicSpiritBall_01.png" id="2_an8mq"]
+[ext_resource type="Texture2D" uid="uid://c0861x41ijyl5" path="res://images/SpiritBall/MagicSpiritBall_explosion_01.png" id="2_jivjf"]
+[ext_resource type="Texture2D" uid="uid://c2hj0g8i3osuc" path="res://images/SpiritBall/MagicSpiritBall_02.png" id="3_3xrr7"]
+[ext_resource type="Texture2D" uid="uid://dx4ph5byu1mwi" path="res://images/SpiritBall/MagicSpiritBall_explosion_02.png" id="3_d3mj4"]
+[ext_resource type="Texture2D" uid="uid://mx0am6xykkyi" path="res://images/SpiritBall/MagicSpiritBall_03.png" id="4_l4i3a"]
+[ext_resource type="Texture2D" uid="uid://bbh7tlpv7gbp5" path="res://images/SpiritBall/MagicSpiritBall_explosion_03.png" id="4_wov1u"]
+[ext_resource type="Texture2D" uid="uid://cxk65c8mjiac0" path="res://images/SpiritBall/MagicSpiritBall_explosion_04.png" id="5_jgj6f"]
+[ext_resource type="Texture2D" uid="uid://bofha5t1stuhb" path="res://images/SpiritBall/MagicSpiritBall_explosion_05.png" id="6_cb2ys"]
+[ext_resource type="Texture2D" uid="uid://bd51y6lptlghy" path="res://images/SpiritBall/MagicSpiritBall_explosion_06.png" id="7_fcrt2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g5c7s"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jivjf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d3mj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wov1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jgj6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cb2ys")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fcrt2")
+}],
+"loop": true,
+"name": &"explode",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_an8mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3xrr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l4i3a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5cejb"]
+
+[node name="SpiritBall" type="Area2D"]
+collision_mask = 15
+script = ExtResource("1_fpjkb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_g5c7s")
+animation = &"explode"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5cejb")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

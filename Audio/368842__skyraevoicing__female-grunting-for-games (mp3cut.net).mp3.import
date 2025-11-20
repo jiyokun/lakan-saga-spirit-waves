@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bke52ufmd3ruy"
+path="res://.godot/imported/368842__skyraevoicing__female-grunting-for-games (mp3cut.net).mp3-eda4c42214f33bb1df5aedb7f8290bbf.mp3str"
+
+[deps]
+
+source_file="res://Audio/368842__skyraevoicing__female-grunting-for-games (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/368842__skyraevoicing__female-grunting-for-games (mp3cut.net).mp3-eda4c42214f33bb1df5aedb7f8290bbf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

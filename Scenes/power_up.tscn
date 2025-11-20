@@ -1,0 +1,111 @@
+[gd_scene load_steps=19 format=3 uid="uid://bueujybnk24op"]
+
+[ext_resource type="Script" uid="uid://b5yjgd0vh0dgv" path="res://Scripts/power_up.gd" id="1_5dy3k"]
+[ext_resource type="Texture2D" uid="uid://fyieck1j2i51" path="res://images/Powerups/PierceOrb_Idle01.png" id="1_6otjv"]
+[ext_resource type="Texture2D" uid="uid://d2cd0ask62lnc" path="res://images/Powerups/PierceOrb_Idle02.png" id="2_5dy3k"]
+[ext_resource type="Texture2D" uid="uid://bhbd1s6b42eee" path="res://images/Powerups/PierceOrb_Idle03.png" id="3_iil6j"]
+[ext_resource type="Texture2D" uid="uid://dyynuvbcabdoe" path="res://images/Powerups/TimeOrb_Idle01.png" id="5_e61te"]
+[ext_resource type="Texture2D" uid="uid://ca7uaraaam53u" path="res://images/Powerups/SwiftOrb_Idle01.png" id="5_uvseb"]
+[ext_resource type="Texture2D" uid="uid://c7gepvjj5up2i" path="res://images/Powerups/TimeOrb_Idle02.png" id="6_7djbq"]
+[ext_resource type="Texture2D" uid="uid://mtc7tvvwn6f" path="res://images/Powerups/SwiftOrb_Idle02.png" id="6_b3hhq"]
+[ext_resource type="Texture2D" uid="uid://c07ku4xyoy00s" path="res://images/Powerups/SwiftOrb_Idle03.png" id="7_ca5th"]
+[ext_resource type="Texture2D" uid="uid://ba7rseh61dyju" path="res://images/Powerups/TimeOrb_Idle03.png" id="7_d2qg5"]
+[ext_resource type="Texture2D" uid="uid://v0mau25xq8i4" path="res://images/Powerups/RapidFireOrb_Idle01.png" id="8_ibus7"]
+[ext_resource type="Texture2D" uid="uid://dwc1xf748553v" path="res://images/Powerups/RapidFireOrb_Idle02.png" id="9_2cr5p"]
+[ext_resource type="Texture2D" uid="uid://dmiq3eccir6pf" path="res://images/Powerups/RapidFireOrb_Idle03.png" id="10_jd45m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvseb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6otjv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5dy3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_iil6j")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ibus7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uvseb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b3hhq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ca5th")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ga55"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ibus7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2cr5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jd45m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2cr5p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_e61te")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7djbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_d2qg5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6otjv"]
+
+[node name="PowerUp" type="Area2D"]
+script = ExtResource("1_5dy3k")
+
+[node name="PierceSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_uvseb")
+animation = &"idle"
+
+[node name="SpeedSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_ibus7")
+animation = &"idle"
+
+[node name="RapidFireSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_0ga55")
+animation = &"idle"
+
+[node name="TimeBonusSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_2cr5p")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_6otjv")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6eovb5v82vgy"
+path="res://.godot/imported/Legend of the Lakan.mp3-8d12765c09720d878899eefd779e8dfa.mp3str"
+
+[deps]
+
+source_file="res://Audio/Legend of the Lakan.mp3"
+dest_files=["res://.godot/imported/Legend of the Lakan.mp3-8d12765c09720d878899eefd779e8dfa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
